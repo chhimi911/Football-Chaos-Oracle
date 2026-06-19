@@ -1,0 +1,294 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #f3efdf;
+  --ink: #151515;
+  --lime: #c9ff35;
+  --coral: #ff6f61;
+  --blue: #3157d5;
+  --muted: #68665d;
+  --line: #151515;
+  --white: #fffdf5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  touch-action: manipulation;
+}
+
+::selection {
+  background: var(--blue);
+  color: white;
+}
+
+.display-type {
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-stretch: condensed;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+
+.paper-noise {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(rgba(21, 21, 21, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(21, 21, 21, 0.025) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.ink-shadow {
+  box-shadow: 7px 7px 0 var(--ink);
+}
+
+.ink-shadow-small {
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 0.55rem;
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.105em;
+  text-transform: uppercase;
+}
+
+.text-input {
+  width: 100%;
+  border: 2px solid var(--line);
+  border-radius: 0;
+  background: var(--white);
+  min-height: 52px;
+  padding: 0.9rem 1rem;
+  color: var(--ink);
+  outline: none;
+}
+
+.oracle-option {
+  cursor: pointer;
+  transition:
+    transform 140ms ease,
+    box-shadow 140ms ease,
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+
+.oracle-option:hover:not(.oracle-option-selected) {
+  background: var(--white);
+  border-color: var(--blue);
+  box-shadow: 4px 4px 0 var(--ink);
+  transform: translate(-2px, -2px);
+}
+
+.oracle-option:active {
+  box-shadow: none;
+  transform: translate(0, 0);
+}
+
+.oracle-cta {
+  cursor: pointer;
+  transition:
+    transform 140ms ease,
+    box-shadow 140ms ease,
+    background-color 140ms ease;
+}
+
+.oracle-cta:hover {
+  background: #d5ff5e;
+  box-shadow: 6px 6px 0 var(--ink);
+  transform: translate(-2px, -2px);
+}
+
+.oracle-cta-arrow {
+  display: inline-block;
+  transition: transform 140ms ease;
+}
+
+.oracle-cta:hover .oracle-cta-arrow {
+  transform: translateX(6px);
+}
+
+.oracle-cta:active {
+  box-shadow: none;
+  transform: translate(0, 0);
+}
+
+.empty-receipt {
+  background-image:
+    linear-gradient(rgba(21, 21, 21, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(21, 21, 21, 0.018) 1px, transparent 1px);
+  background-size: 13px 13px;
+}
+
+.text-input:focus-visible {
+  box-shadow: 0 0 0 4px var(--blue);
+}
+
+.action-button {
+  min-height: 46px;
+  border: 2px solid var(--line);
+  background: var(--white);
+  padding: 0.75rem 1rem;
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease,
+    background-color 120ms ease;
+}
+
+.action-button:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.action-button:focus-visible {
+  outline: 4px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.action-button:active {
+  transform: translate(0, 0);
+  box-shadow: none;
+}
+
+.receipt-edge {
+  clip-path: polygon(
+    0 0,
+    2% 0.6%,
+    4% 0,
+    6% 0.6%,
+    8% 0,
+    10% 0.6%,
+    12% 0,
+    14% 0.6%,
+    16% 0,
+    18% 0.6%,
+    20% 0,
+    22% 0.6%,
+    24% 0,
+    26% 0.6%,
+    28% 0,
+    30% 0.6%,
+    32% 0,
+    34% 0.6%,
+    36% 0,
+    38% 0.6%,
+    40% 0,
+    42% 0.6%,
+    44% 0,
+    46% 0.6%,
+    48% 0,
+    50% 0.6%,
+    52% 0,
+    54% 0.6%,
+    56% 0,
+    58% 0.6%,
+    60% 0,
+    62% 0.6%,
+    64% 0,
+    66% 0.6%,
+    68% 0,
+    70% 0.6%,
+    72% 0,
+    74% 0.6%,
+    76% 0,
+    78% 0.6%,
+    80% 0,
+    82% 0.6%,
+    84% 0,
+    86% 0.6%,
+    88% 0,
+    90% 0.6%,
+    92% 0,
+    94% 0.6%,
+    96% 0,
+    98% 0.6%,
+    100% 0,
+    100% 99.4%,
+    98% 100%,
+    96% 99.4%,
+    94% 100%,
+    92% 99.4%,
+    90% 100%,
+    88% 99.4%,
+    86% 100%,
+    84% 99.4%,
+    82% 100%,
+    80% 99.4%,
+    78% 100%,
+    76% 99.4%,
+    74% 100%,
+    72% 99.4%,
+    70% 100%,
+    68% 99.4%,
+    66% 100%,
+    64% 99.4%,
+    62% 100%,
+    60% 99.4%,
+    58% 100%,
+    56% 99.4%,
+    54% 100%,
+    52% 99.4%,
+    50% 100%,
+    48% 99.4%,
+    46% 100%,
+    44% 99.4%,
+    42% 100%,
+    40% 99.4%,
+    38% 100%,
+    36% 99.4%,
+    34% 100%,
+    32% 99.4%,
+    30% 100%,
+    28% 99.4%,
+    26% 100%,
+    24% 99.4%,
+    22% 100%,
+    20% 99.4%,
+    18% 100%,
+    16% 99.4%,
+    14% 100%,
+    12% 99.4%,
+    10% 100%,
+    8% 99.4%,
+    6% 100%,
+    4% 99.4%,
+    2% 100%,
+    0 99.4%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
